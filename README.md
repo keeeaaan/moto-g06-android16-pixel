@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/banner.svg" alt="Moto G06 -> Pixel-style Android 16" width="100%">
+
 # Moto G06 (2025) -> Pixel-style Android 16
 
 **Turn a budget Moto G06 into a rooted, de-Googled, Pixel 10-looking Android 16 phone.**
@@ -18,12 +20,12 @@
 
 I built this for my own Moto G06 (XT2535-3, `lagos`, 4 GB RAM) and wrote down every step, every file that worked,
 and every dead end that didn't. There isn't another single guide that takes this phone from a locked Android 15
-build to a stable, rooted, de-Googled, Pixel-styled Android 16 - so this repo is the whole journey, cleaned up.
+build to a stable, rooted, de-Googled, Pixel-styled Android 16 - so this is everything I learned, written up properly.
 
 **Tested on:** XT2535-3, stock `VVOB35.78-66` (kernel 6.6.56), bootloader locked at the start, every step below
 verified on the actual handset and across multiple reboots.
 
-## What you end up with
+## What you get
 
 | | Result |
 |---|---|
@@ -33,7 +35,7 @@ verified on the actual handset and across multiple reboots.
 | **Modules** | **Mountify v2.0.4** metamodule plus microG, RAM, font, UI sounds and boot animation modules |
 | **Google services** | **microG no-sigspoof v1.23** (`GmsCoreMG`, `PhoneskyMG`, `GoogleServicesFrameworkMG`) as system apps |
 | **Memory** | 3.6 GB physical + **2 GB zram** + **6 GB swapfile** = **12 GB total** (`MemTotal` 3,813,848 kB + `SwapTotal` 8,389,064 kB) |
-| **Launcher** | **Lawnchair 16.0.0-beta1.0** (Pixel Launcher fork): 5x5 grid, 5-icon dock, **Lawnicons** themed icons, At a Glance, Material You colours |
+| **Launcher** | **Lawnchair 16.0.0-beta1.0** (Pixel Launcher fork): 5x5 grid, 5-icon dock, **Lawnicons** themed icons, the Pixel-style top widget, Material You colours |
 | **Look & feel** | Pixel 10 wallpaper (home + lock, all 12 stock wallpapers on device), **Google Sans Flex** system font, **Pixel Android 16 UI sounds**, **Pixel boot animation**, battery %, 0.5x animations |
 | **Apps** | Google Phone, Messages, Contacts, Clock, Files and Calculator (all working on microG), plus FOSS favourites: Aurora Store, F-Droid, Brave, Fossify suite, HeliBoard, eSpeak NG, Breezy Weather, Organic Maps |
 
@@ -42,7 +44,7 @@ verified on the actual handset and across multiple reboots.
 > the last two aren't compatible with this phone. Calendar and Weather are handled by Fossify Calendar and Breezy
 > Weather. Details in [PITFALLS.md](PITFALLS.md).
 
-## The stack at a glance
+## How it fits together
 
 ```text
 ┌─────────────────────────────────────────────┐
@@ -62,7 +64,7 @@ verified on the actual handset and across multiple reboots.
 └─────────────────────────────────────────────┘
 ```
 
-## Repo map
+## What's in the repo
 
 | File | What's inside |
 |---|---|
@@ -75,7 +77,7 @@ verified on the actual handset and across multiple reboots.
 | [ram/swap_4gb/](ram/swap_4gb/) | KernelSU module: 2 GB zram + 6 GB swapfile = 12 GB RAM |
 | [pixel/lawnchair_layout.sql](pixel/lawnchair_layout.sql) | SQLite layout for the Pixel-style home screen and dock |
 
-## Quick start
+## The short version
 
 1. Read [GUIDE.md](GUIDE.md) once, then skim [PITFALLS.md](PITFALLS.md).
 2. Grab the `tanuki-lagos` kit from [HenSeries/moto-g06-crdroid](https://github.com/HenSeries/moto-g06-crdroid/tree/main/tools/tanuki-lagos).
@@ -86,7 +88,7 @@ verified on the actual handset and across multiple reboots.
 7. Install `ram/swap_4gb` for the 12 GB RAM setup.
 8. Install the apps and modules from `pixel/`, then apply the Lawnchair layout.
 
-## Verified on
+## What it was tested on
 
 | Item | Value |
 |---|---|
@@ -98,7 +100,7 @@ verified on the actual handset and across multiple reboots.
 | RAM proof | `MemTotal: 3813848 kB` + `SwapTotal: 8389064 kB` (~12.2 GB) |
 | Packages | 265 on user 0 at the end |
 
-## Good to know
+## Things worth knowing
 
 - **Never relock the bootloader** and never write the preloader by hand.
 - A SIM call can mute the microphone until the next reboot - a known GSI quirk on this phone, not something this guide introduces.

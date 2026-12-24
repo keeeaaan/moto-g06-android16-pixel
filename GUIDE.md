@@ -198,7 +198,7 @@ See [`pixel/APKS.md`](pixel/APKS.md) for every app, package and source. Short ve
   suite, Breezy Weather, Organic Maps, F-Droid, eSpeak NG), Aurora Store from APKPure XAPK.
 - **Do not keep** Google Weather / Google Recorder / Google Calendar / Google Wallpapers / Google Camera - see PITFALLS.
 
-**Lawnchair 16** → set as Home, configure themed icons (Lawnicons + Enforce), 5×5 grid, 5-icon dock, At a Glance, and
+**Lawnchair 16** → set as Home, configure themed icons (Lawnicons + Enforce), 5×5 grid, 5-icon dock, the Pixel-style top widget, and
 load the home/dock layout. Steps and the SQL are in [`pixel/lawnchair_setup.md`](pixel/lawnchair_setup.md).
 
 **Wallpapers:** push the 12 Pixel 10 wallpapers to `/sdcard/Pictures/Pixel10Wallpapers/`. Set one as home+lock:
