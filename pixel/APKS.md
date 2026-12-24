@@ -25,7 +25,7 @@ mkdir x && unzip -q <package>.xapk '*.apk' -d x && adb install-multiple -r -g x/
 First-run notes:
 - **Messages**: tap **Use Messages without an account**; later "Update Google Play services" → **Not now**.
 - **Contacts/Phone/Clock/Files/Calculator** open directly.
-- **Do NOT install**: Google Weather, Google Recorder, Google Calendar, Google Wallpapers, Google Camera — see
+- **Do NOT install**: Google Weather, Google Recorder, Google Calendar, Google Wallpapers, Google Camera - see
   [../PITFALLS.md](../PITFALLS.md).
 
 ## FOSS apps
@@ -56,7 +56,7 @@ handy if you prefer FOSS over the Google apps).
 
 ## Kernel / system modules (not apps)
 
-- **KernelSU Next v3.4.2** (`KernelSU_Next_v3.4.2_33355-release.apk`, GitHub `KernelSU-Next/KernelSU-Next`) — manager.
-- **Mountify v2.0.4** — `mountify-204.zip` (see [MODULES.md](MODULES.md)).
-- **microG no-sigspoof v1.23** — `microG-nosigspoof-systemless.zip` from `IsHacker003/microG_no_sigspoof`.
-- **Font / UI sounds / boot animation** — see [MODULES.md](MODULES.md).
+- **KernelSU Next v3.4.2** (`KernelSU_Next_v3.4.2_33355-release.apk`, GitHub `KernelSU-Next/KernelSU-Next`) - manager.
+- **Mountify v2.0.4** - `mountify-204.zip` (see [MODULES.md](MODULES.md)).
+- **microG no-sigspoof v1.23** - `microG-nosigspoof-systemless.zip` from `IsHacker003/microG_no_sigspoof`.
+- **Font / UI sounds / boot animation** - see [MODULES.md](MODULES.md).

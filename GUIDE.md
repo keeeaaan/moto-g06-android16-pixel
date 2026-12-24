@@ -1,12 +1,19 @@
-# GUIDE — Moto G06 (`lagos`) → Pixel-style Android 16, rooted, microG, 12 GB RAM
+# Guide: Moto G06 (`lagos`) to Pixel-style Android 16
+
+**Rooted, de-Googled and themed - the complete walk-through.**
 
 Verified end-to-end on an **XT2535-3**, stock `VVOB35.78-66` (Android 15, kernel 6.6.56).
-Read [PITFALLS.md](PITFALLS.md) first — it explains *why* several steps are done in a non-obvious way.
+Read [PITFALLS.md](PITFALLS.md) first - it explains *why* several steps are done in a non-obvious way.
+
+> **Take your time.** Steps 1-3 are the risky part (bootloader + partitions). Steps 4-9 are just installing
+> modules, apps and settings - everything there is reversible.
+
+**Steps:** [0. Prerequisites](#0-prerequisites--backups) · [1. Unlock](#1-unlock-the-bootloader-kaeru--tanuki) · [2. GSI](#2-flash-trebledroid-aosp-16-vanilla-gsi) · [3. Root](#3-root-with-kernelsu-next-lkm--patching-init_boot--brom-flash) · [4. Mountify](#4-mountify-metamodule-install-before-any-system-module) · [5. microG](#5-microg-no-signature-spoofing-needed) · [6. 12 GB RAM](#6-12-gb-ram-2-gb-zram--6-gb-swapfile) · [7. Apps & Lawnchair](#7-apps-lawnchair-16--wallpapers) · [8. Pixel extras](#8-pixel-extras-kernelsu-modules-via-mountify) · [9. Tweaks](#9-tweaks--defaults)
 
 | Step | What | Tool / file |
 |---|---|---|
-| 0 | Backups & prerequisites | — |
-| 1 | Unlock bootloader (kaeru/tanuki) — **native Linux only** | `HenSeries/moto-g06-crdroid` → `tools/tanuki-lagos` |
+| 0 | Backups & prerequisites | - |
+| 1 | Unlock bootloader (kaeru/tanuki) - **native Linux only** | `HenSeries/moto-g06-crdroid` → `tools/tanuki-lagos` |
 | 2 | Flash TrebleDroid AOSP 16 GSI to slot B | `ponces/treble_aosp` release |
 | 3 | Patch `init_boot` with KernelSU Next and flash via BROM | KernelSU Next APK + kit's `flash_initboot.sh` |
 | 4 | Mountify metamodule | `mountify-204.zip` |
@@ -20,7 +27,7 @@ Read [PITFALLS.md](PITFALLS.md) first — it explains *why* several steps are do
 
 ## 0. Prerequisites & backups
 
-- A **native Linux** machine with USB-A/C data cable (a spare laptop, PC, Raspberry Pi, or the Proxmox **host** — anything
+- A **native Linux** machine with USB-A/C data cable (a spare laptop, PC, Raspberry Pi, or the Proxmox **host** - anything
   running Linux on bare metal). A **VM cannot do the MTK preloader/BROM handshake**: the USB passthrough delivers the
   `0e8d:2000` preloader port too late and it times out after ~4 s. See PITFALLS.
 - `adb` + `fastboot` (`apt install adb fastboot`), `python3`, `xz-utils`, `unzip`, internet.
@@ -53,10 +60,10 @@ fastboot getvar unlocked    # unlocked: yes
 fastboot getvar current-slot  # b (usually)
 ```
 
-You should see the **kaeru banner** at the bottom of the FastBoot screen. Keep the kaeru LK images on both slots —
+You should see the **kaeru banner** at the bottom of the FastBoot screen. Keep the kaeru LK images on both slots -
 do not relock.
 
-> If the phone is booted to Android, `adb reboot edl` also reaches the preloader — on real hardware this is fine; in a
+> If the phone is booted to Android, `adb reboot edl` also reaches the preloader - on real hardware this is fine; in a
 > VM it is not. Holding **Vol Down** while plugging a powered-off phone lands in FastBoot; plain plug → charging screen;
 > Vol Up+Vol Down / all buttons → preloader or "meta mode" briefly. None of those give BROM on this unit.
 
@@ -85,12 +92,12 @@ adb shell getprop ro.build.display.id        # treble_arm64_bvN-userdebug 16 BP2
 adb shell uname -r                           # 6.6.56-android15-8-…
 ```
 
-**Reboot once before going further** — the GSI must survive a second boot (TrebleDroid AOSP 16 does; crDroid/LineageOS
+**Reboot once before going further** - the GSI must survive a second boot (TrebleDroid AOSP 16 does; crDroid/LineageOS
 GSIs are reported unstable on this device).
 
-## 3. Root with KernelSU Next (LKM) — patching `init_boot` + BROM flash
+## 3. Root with KernelSU Next (LKM) - patching `init_boot` + BROM flash
 
-> Only ever patch **`init_boot`**. Never flash a prebuilt GKI `boot.img` — it bootloops this device.
+> Only ever patch **`init_boot`**. Never flash a prebuilt GKI `boot.img` - it bootloops this device.
 
 We need the stock `init_boot.img` that matches the running kernel (`6.6.56`). The exact `VVOB35.78-66` dump isn't
 public, but `VVOB35.78-71-9` (same kernel 6.6.56) is:
@@ -110,7 +117,7 @@ curl -sL -o init_boot.img \
    Output: `/sdcard/Download/kernelsu_next_patched_<timestamp>.img` (KMI `android15-6.6`, "Flash success").
 4. `adb pull /sdcard/Download/kernelsu_next_patched_*.img ksu_patched.img`
 
-**Do NOT `fastboot flash init_boot_b ksu_patched.img`** — kaeru refuses it (`FAILED (remote: 'unknown reason')`) and
+**Do NOT `fastboot flash init_boot_b ksu_patched.img`** - kaeru refuses it (`FAILED (remote: 'unknown reason')`) and
 fastbootd can't see the physical partition (`No such file or directory`). Use the kit's BROM script:
 
 ```bash
@@ -128,13 +135,13 @@ Reboot to system (`fastboot reboot`), wait for boot, then:
 
 - Open **KernelSU Next** → should read **Working · LKM (GKI2)** `v3.4.2`.
 - Settings (gear) → enable **ADB Root**. Then `adb root` works and `/system/bin/su` appears for `adb shell su -c …`.
-  (Before this, `su` is not on the shell's PATH — that's normal for KernelSU's sucompat model.)
+  (Before this, `su` is not on the shell's PATH - that's normal for KernelSU's sucompat model.)
 
 ## 4. Mountify metamodule (install BEFORE any system module)
 
 KernelSU v3 removed built-in overlayfs mounting: any module that ships `system/` files silently does nothing without a
 metamodule. Download [Mountify v2.0.4](https://github.com/backslashxx/mountify) (`mountify-204.zip`, ~542 KB;
-the upstream repo may 404 — an MMRL mirror carried the same v2.0.4 build).
+the upstream repo may 404 - an MMRL mirror carried the same v2.0.4 build).
 
 ```bash
 adb push mountify-204.zip /data/local/tmp/
@@ -164,7 +171,7 @@ Verify: `pm list packages | grep -E 'com.google.android.(gms|gsf)|com.android.ve
 
 The stock "RAM boost 8 GB" was zram. On the GSI the vendor init sometimes fails to load `zsmalloc.ko` before `zram.ko`,
 so zram can disappear on a boot. The module in [`ram/swap_4gb`](ram/swap_4gb/) loads both modules itself, sets up a
-2 GB zram device, and enables a 6 GB `/data/swapfile` — giving the same numbers as stock's 12 GB readout.
+2 GB zram device, and enables a 6 GB `/data/swapfile` - giving the same numbers as stock's 12 GB readout.
 
 ```bash
 adb push ram/swap_4gb /data/local/tmp/
@@ -172,7 +179,7 @@ adb shell 'su -c "cp -r /data/local/tmp/swap_4gb /data/adb/modules/swap_4gb && c
 adb reboot
 ```
 
-Wait ~30–40 s after boot (the script waits for `sys.boot_completed`, sleeps 10 s, then mkfs/swap/mkswap/swapon):
+Wait ~30-40 s after boot (the script waits for `sys.boot_completed`, sleeps 10 s, then mkfs/swap/mkswap/swapon):
 
 ```bash
 adb shell 'su -c "cat /proc/swaps; grep -E \"MemTotal|SwapTotal\" /proc/meminfo"'
@@ -189,7 +196,7 @@ See [`pixel/APKS.md`](pixel/APKS.md) for every app, package and source. Short ve
   fail with `INSTALL_FAILED_MISSING_SPLIT`). Install with `adb install-multiple -r -g base.apk config.*.apk`.
 - **FOSS apps** come from GitHub releases / F-Droid (Lawnchair 16 beta, Lawnicons nightly, HeliBoard, Brave, Fossify
   suite, Breezy Weather, Organic Maps, F-Droid, eSpeak NG), Aurora Store from APKPure XAPK.
-- **Do not keep** Google Weather / Google Recorder / Google Calendar / Google Wallpapers / Google Camera — see PITFALLS.
+- **Do not keep** Google Weather / Google Recorder / Google Calendar / Google Wallpapers / Google Camera - see PITFALLS.
 
 **Lawnchair 16** → set as Home, configure themed icons (Lawnicons + Enforce), 5×5 grid, 5-icon dock, At a Glance, and
 load the home/dock layout. Steps and the SQL are in [`pixel/lawnchair_setup.md`](pixel/lawnchair_setup.md).
@@ -200,15 +207,15 @@ load the home/dock layout. Steps and the SQL are in [`pixel/lawnchair_setup.md`]
 
 ## 8. Pixel extras (KernelSU modules, via Mountify)
 
-Install all three with `ksud module install` then reboot — details/links in [`pixel/MODULES.md`](pixel/MODULES.md):
+Install all three with `ksud module install` then reboot - details/links in [`pixel/MODULES.md`](pixel/MODULES.md):
 
-- **GoogleSansMax-Core v1.5.8** — Google Sans Flex system font.
-- **Android 16 UI Sounds for AOSP** (`panther_beta-BP31.250502.008-ui_sounds.zip`) — Pixel UI sounds.
-- **Miyabi Pixel Legacy Boot Animation v1.0** — Pixel boot animation (mounted at `/product/media/bootanimation*.zip`).
+- **GoogleSansMax-Core v1.5.8** - Google Sans Flex system font.
+- **Android 16 UI Sounds for AOSP** (`panther_beta-BP31.250502.008-ui_sounds.zip`) - Pixel UI sounds.
+- **Miyabi Pixel Legacy Boot Animation v1.0** - Pixel boot animation (mounted at `/product/media/bootanimation*.zip`).
 
 ## 9. Tweaks & defaults
 
-Run [`pixel/system_tweaks.sh`](pixel/system_tweaks.sh) (review it first — it sets roles/IME/TTS, 0.5× animations,
+Run [`pixel/system_tweaks.sh`](pixel/system_tweaks.sh) (review it first - it sets roles/IME/TTS, 0.5× animations,
 battery %, portrait lock, privacy verifier flags and Lawnchair notification access). Then optionally apply the
 Lawnchair SQL layout.
 
