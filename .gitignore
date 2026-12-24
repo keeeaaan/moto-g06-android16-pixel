@@ -1,0 +1,12 @@
+# local junk
+*.log
+*.img
+*.xz
+*.apk
+*.zip
+*.part
+.DS_Store
+# never commit device dumps / serials / settings
+device-info.txt
+settings-dump.txt
+packages-*.txt

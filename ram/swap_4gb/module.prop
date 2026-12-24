@@ -1,0 +1,6 @@
+id=swap_4gb
+name=12GB RAM (2GB zram + 6GB swapfile)
+version=1.2
+versionCode=3
+author=HenSeries (modified for 12 GB)
+description=Loads zsmalloc+zram (2GB zram) and enables a 6GB swapfile on /data at boot. ~12 GB total on the 4GB Moto G06.
