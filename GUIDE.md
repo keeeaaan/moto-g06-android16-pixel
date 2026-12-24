@@ -8,7 +8,7 @@ Read [PITFALLS.md](PITFALLS.md) first - it explains *why* several steps are done
 > **Take your time.** Steps 1-3 are the risky part (bootloader + partitions). Steps 4-9 are just installing
 > modules, apps and settings - everything there is reversible.
 
-**Steps:** [0. Prerequisites](#0-prerequisites--backups) · [1. Unlock](#1-unlock-the-bootloader-kaeru--tanuki) · [2. GSI](#2-flash-trebledroid-aosp-16-vanilla-gsi) · [3. Root](#3-root-with-kernelsu-next-lkm--patching-init_boot--brom-flash) · [4. Mountify](#4-mountify-metamodule-install-before-any-system-module) · [5. microG](#5-microg-no-signature-spoofing-needed) · [6. 12 GB RAM](#6-12-gb-ram-2-gb-zram--6-gb-swapfile) · [7. Apps & Lawnchair](#7-apps-lawnchair-16--wallpapers) · [8. Pixel extras](#8-pixel-extras-kernelsu-modules-via-mountify) · [9. Tweaks](#9-tweaks--defaults)
+**Steps:** [0. Prerequisites](#0-prerequisites--backups) · [1. Unlock](#1-unlock-the-bootloader-kaeru--tanuki) · [2. GSI](#2-flash-trebledroid-aosp-16-vanilla-gsi) · [3. Root](#3-root-with-kernelsu-next-lkm---patching-init_boot--brom-flash) · [4. Mountify](#4-mountify-metamodule-install-before-any-system-module) · [5. microG](#5-microg-no-signature-spoofing-needed) · [6. 12 GB RAM](#6-12-gb-ram-2-gb-zram--6-gb-swapfile) · [7. Apps & Lawnchair](#7-apps-lawnchair-16--wallpapers) · [8. Pixel extras](#8-pixel-extras-kernelsu-modules-via-mountify) · [9. Tweaks](#9-tweaks--defaults)
 
 | Step | What | Tool / file |
 |---|---|---|
